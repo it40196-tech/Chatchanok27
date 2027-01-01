@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | ฉัตรชนก สีชมภู</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --surface: #121c38;
+      --card: #192648;
+      --cyan: #38bdf8;
+      --pink: #f472b6;
+      --text: #f8fafc;
+      --muted: #b6c4dc;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(244, 114, 182, 0.22), transparent 40%),
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { width: min(1080px, 92%); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 11, 24, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 700; color: var(--cyan); text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+    .nav-links a:hover { color: #fff; }
+    section { padding: 38px 0; }
+    .hero { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.16);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      color: #fbcfe8;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 10px; }
+    h2 { font-size: 1.45rem; margin-bottom: 14px; }
+    h3 { font-size: 1.06rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .profile-top { display: flex; gap: 16px; align-items: center; }
+    .id-photo {
+      width: 104px;
+      height: 132px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 12px;
+      border: 2px solid var(--cyan);
+      flex-shrink: 0;
+      background: #0c1326;
+      cursor: pointer;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    img {
+      width: 100%;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top;
+      background: #0c1326;
+      display: block;
+      cursor: pointer;
+    }
+    .hero-img { aspect-ratio: 4 / 5; max-height: 460px; }
+    .thumb { height: 230px; margin-bottom: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .btn.primary { background: linear-gradient(135deg, #3b82f6, var(--pink)); border: none; }
+    .cert-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      margin-bottom: 8px;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 20, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 88vh; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    footer { text-align: center; color: var(--muted); padding: 28px 0 38px; border-top: 1px solid var(--border); }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .profile-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">CHATCHANOK • ICT</a>
+      <ul class="nav-links">
+        <li><a href="#profile">ประวัติ</a></li>
+        <li><a href="#gallery">แกลเลอรี</a></li>
+        <li><a href="#certificates">เกียรติบัตร</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <span class="pill">PORTFOLIO • มหาวิทยาลัยราชภัฏอุตรดิตถ์</span>
+        <h1>นางสาวฉัตรชนก สีชมภู (แก้ม)</h1>
+        <p class="muted">
+          นักเรียนโรงเรียนอุตรดิตถ์ สายการเรียนศิลป์-คำนวณ (ICT) • GPA 3.40
+          เป้าหมายคณะครุศาสตร์ สาขาวิชาคอมพิวเตอร์
+        </p>
+        <div class="btn-row">
+          <a class="btn primary" href="#certificates">ดูเกียรติบัตร</a>
+          <a class="btn" href="#gallery">ภาพกิจกรรม</a>
+          <a class="btn" href="#contact">ติดต่อ</a>
+        </div>
+      </div>
+      <img
+        class="hero-img zoomable"
+        src="images/08438e82-cd93-4316-9726-7d75c5f9019e_2.jpg"
+        alt="ฉัตรชนก สีชมภู เสื้อช็อป ICT"
+        onerror="this.style.opacity='0.35'"
+      />
+    </section>
+
+    <section id="profile">
+      <h2>ประวัติส่วนตัว & คำนำ</h2>
+      <div class="grid-2">
+        <div class="card profile-top">
+          <img
+            class="id-photo zoomable"
+            src="images/4808a489-4bad-4c4e-aeb8-e93ca5bee48d_3.jpg"
+            alt="รูปติดบัตรนักเรียน ฉัตรชนก สีชมภู"
+            onerror="this.style.opacity='0.35'"
+          />
+          <div>
+            <h3>ข้อมูลส่วนตัว</h3>
+            <p class="muted">ชื่อ-สกุล: นางสาวฉัตรชนก สีชมภู (แก้ม) • อายุ 18 ปี • เกิด 09/08/2551</p>
+            <p class="muted">สถานศึกษา: โรงเรียนอุตรดิตถ์ • GPA สะสม: 3.40</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>เหตุผลที่อยากเข้าศึกษาต่อ</h3>
+          <p class="muted">
+            สนใจด้านเทคโนโลยีสารสนเทศ การออกแบบสื่อดิจิทัล และระบบเครือข่าย
+            พร้อมถ่ายทอดความรู้สู่การเป็นครูคอมพิวเตอร์ในอนาคต
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>แกลเลอรี & กิจกรรม</h2>
+      <div class="grid-3">
+        <div class="card">
+          <img class="thumb zoomable" src="images/4808a489-4bad-4c4e-aeb8-e93ca5bee48d_3.jpg" alt="รูปติดบัตรนักเรียน" />
+          <h3>ประวัติส่วนตัว</h3>
+          <p class="muted">ภาพถ่ายนักเรียนโรงเรียนอุตรดิตถ์</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137797_0.jpg" alt="บรรยากาศริมน้ำ" />
+          <h3>ความเป็นตัวของตัวเอง</h3>
+          <p class="muted">กล้าแสดงออกและทำงานร่วมกับผู้อื่นได้ดี</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137800_0.jpg" alt="อบรมสายสัญญาณ LCCE" />
+          <h3>อบรมสายสัญญาณ (LCCE)</h3>
+          <p class="muted">วางระบบและติดตั้งสายสัญญาณเครือข่าย</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137799_0.jpg" alt="ปลูกวันแม่เกี่ยววันพ่อ" />
+          <h3>ปลูกวันแม่เกี่ยววันพ่อ</h3>
+          <p class="muted">กิจกรรมจิตอาสาชุมชน</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137798_0.jpg" alt="โครงการปล่อยปลามหากุศล" />
+          <h3>โครงการปล่อยปลามหากุศล</h3>
+          <p class="muted">กิจกรรมวันแม่แห่งชาติร่วมกับชุมชน</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137801_0.jpg" alt="กิจกรรมในหอประชุม" />
+          <h3>พิธีการและดนตรีในโรงเรียน</h3>
+          <p class="muted">มีส่วนร่วมในกิจกรรมสำคัญของโรงเรียน</p>
+        </div>
+        <div class="card">
+          <img class="thumb zoomable" src="images/S__31137802_0.jpg" alt="พิธีถวายราชสักการะ" />
+          <h3>พิธีถวายราชสักการะ</h3>
+          <p class="muted">กิจกรรมด้านความเป็นผู้นำและจิตอาสา</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates">
+      <h2>เกียรติบัตรและรางวัล (ทั้งหมด 6 รายการ)</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="cert-tag">AI & เทคโนโลยี</span>
+          <h3>SPU IT OPEN HOUSE</h3>
+          <p class="muted">อบรมด้าน Generative AI (14 ก.พ. 2568)</p>
+        </div>
+        <div class="card">
+          <span class="cert-tag">Coding</span>
+          <h3>The Hour of Code</h3>
+          <p class="muted">ผ่านการเรียนรู้พื้นฐานวิทยาการคอมพิวเตอร์</p>
+        </div>
+        <div class="card">
+          <span class="cert-tag">คุณธรรมจริยธรรม</span>
+          <h3>หลักสูตรต้านทุจริตศึกษา</h3>
+          <p class="muted">ผ่านเกณฑ์ระดับชั้น ม.5 (19 มิ.ย. 2568)</p>
+        </div>
+        <div class="card">
+          <span class="cert-tag">เครือข่าย</span>
+          <h3>LINK Certified (LCCE)</h3>
+          <p class="muted">อบรมสายสัญญาณเครือข่าย (ก.พ. 2569)</p>
+        </div>
+        <div class="card">
+          <span class="cert-tag">ความปลอดภัยไซเบอร์</span>
+          <h3>Be Internet Awesome</h3>
+          <p class="muted">การรู้เท่าทันสื่อออนไลน์และข้อมูลส่วนตัว</p>
+        </div>
+        <div class="card">
+          <span class="cert-tag">กิจกรรมโรงเรียน</span>
+          <h3>ทำพานไหว้ครู</h3>
+          <p class="muted">โรงเรียนอุตรดิตถ์ (ปีการศึกษา 2564)</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="card" style="text-align: center;">
+        <h2>ช่องทางติดต่อ</h2>
+        <p class="muted">โทร: <strong>062-575-4584</strong> • อีเมล: <strong>chatchnok94@gmail.com</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>ICT • Uttaradit School — Portfolio ของฉัตรชนก สีชมภู</footer>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="ปิด">&times;</button>
+    <img id="lightboxImg" src="" alt="ภาพขยาย" />
+  </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightboxImg");
+    document.querySelectorAll(".zoomable").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => lb.classList.remove("open"));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.classList.remove("open"); });
+  </script>
+</body>
+</html>
